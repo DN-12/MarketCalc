@@ -1,0 +1,27 @@
+body{
+background-color: #fffeff;
+margin: 20px;
+font-size: 25px;
+text-align:center;
+
+.resultado{
+.resultado {
+    background-color: rgb(250, 249, 249);
+    margin: 80px auto;
+    padding: 50px;
+    max-width: 500px;
+}
+}
+input{
+    background-color: rgb(243, 243, 243);
+    font-size:20px;
+    padding:20px;
+
+}
+button{
+    background-color: #f4f1f1;
+    margin: 20px;
+    font-size: 20px;
+    padding: 10px;
+}
+}
