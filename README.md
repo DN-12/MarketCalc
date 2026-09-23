@@ -12,7 +12,7 @@ A Calculadora foi desenvolvido para facilitar o cálculo de preço de venda, tax
 
 - 💰 Cálculo de preço de venda recomendado
 - 📦 Cálculo de comissão do marketplace
-- 📈 Cálculo de lucro bruto
+- 📈 Cálculo de receita após taxas
 - 💵 Cálculo de lucro líquido
 - 📊 Cálculo de ROAS de empate para Shopee
 - 🛒 Cálculo para Shopee
@@ -67,4 +67,12 @@ MarketCalc/
 ├── style.css
 ├── script.js
 └── README.md
+```
+
 OBS:Deixei os console.log() Comentado Para Mais a Frente Atualizar a Calculadora. 
+## ⚠️ Observação
+
+As taxas utilizadas neste projeto são fictícias e foram definidas
+exclusivamente para fins de estudo e prática de programação.
+
+Os valores não devem ser utilizados para decisões comerciais reais.

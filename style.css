@@ -1,17 +1,17 @@
 body{
 background-color: #fffeff;
-margin: 20px;
-font-size: 25px;
+margin: 0;
+font-family: Arial, sans-serif;
+font-size: 16px;
 text-align:center;
-
-.resultado{
+}
 .resultado {
-    background-color: rgb(250, 249, 249);
-    margin: 80px auto;
-    padding: 50px;
-    max-width: 500px;
+    width: min(90%, 500px);
+    margin: 40px auto;
+    padding: 24px;
+    box-sizing: border-box;
 }
-}
+
 input{
     background-color: rgb(243, 243, 243);
     font-size:20px;
@@ -24,4 +24,4 @@ button{
     font-size: 20px;
     padding: 10px;
 }
-}
+

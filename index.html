@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora Marketplaces</title>
     <!--Importa CSS-->
     <link rel="stylesheet" href="style.css">
+    <!--Importar o JS-->
+    <script src="script.js" defer></script>
 </head>
-<!--Importar o JS-->
-<script src="script.js">
-</script>
+
 <body>
     <!-- Titulo -->
     <h1>Calculadora Para Precificar Produtos Na Shopee ou Mercado Livre </h1>
@@ -18,18 +18,19 @@
     <br>
     <form>
         <!--Pega o Custo Do Produto-->
+        <label for="custo">Custo do produto:</label>
         <input type="number" step="0.01" min="0" name="Custo" id="custo">
         <!--Botoes-->
         <br>
-        <button type="button" onclick="calcule('Mercado Livre')" id="Mercado Livre">Mercado Livre</button>
+        <button type="button" onclick="const ml = calcular('Mercado Livre'); if(ml){exibirResultado(ml)}">Mercado Livre</button>
         <br>
-        <button type="button" onclick="calcule('Shopee')" id="Shopee">Shopee</button>
+        <button type="button" onclick="const shopee = calcular('Shopee');if(shopee) {exibirResultado(shopee)}" >Shopee</button>
         <br>
     <!--Resultados-->
     <Div class="resultado">
     <p id="Preço">Preço recomendado:</p>
     <p id="Comissao">Comissao:</p>
-    <p id="LcBruto">Lucro Bruto:</p>
+    <p id="LcBruto">Receita Apos Taxas:</p>
     <p id="LcLiquido">Lucro Liquido:</p>
     <p id="Roas">Roas:</p>
     </Div>

@@ -1,85 +1,98 @@
-//Calculo Do Site
-/*
-Atenção:
-As Variáveis Deste Projeto Utilizam Um Padrão Próprio,
-Com Nomes Em PascalCase Combinados Com underscore (_).
-Como Este Projeto Está Sendo Desenvolvido Individualmente,
-Esse Formato Foi Escolhido Por Preferência Pessoal.
-*/
-function calcule(markeplaces){
+
+function calcular(marketplace){
 //Pegar O Custo Que a Pessoa Digitar 
-    var custo = document.getElementById("custo");
-    //console.log(custo.value);
-
+    const custo = document.getElementById("custo");
 //Mudar de String Para Float 
-    let Custo_Formatado = parseFloat(custo.value);
-
+    const custoFormatado = parseFloat(custo.value);
+    if(Number.isNaN(custoFormatado) || custoFormatado <= 0){
+        alert("Digite um custo valido:");
+        return;
+    }
 //Variaveis Resultados
-    let Margem = 0
-    let Preço_Marketplace = 0;
-    let Lucro_Liquido = 0;
-    let Lucro_Bruto = 0;
-    let Comissao_Marketplace = 0;
-    let Roas = 0;
-
+    let margem = 0
+    let precoMarketplace = 0;
+    let lucroLiquido = 0;
+    let receitaAposTaxas  = 0;
+    let comissaoMarketplace = 0;
+    let roas = 0;
 //Opçôes de Calculo 
 //Shopee
-    if (markeplaces == "Shopee") {
-//Caso Queira Mexer Nas Taxas Ou Margem de Lucro
-        let Taxa_Fixa = 4;
-        let Taxa = 0.20;
-        let Margem_Desejada = 0.20;
+    if (marketplace === "Shopee") {
+//Mexer Nas Taxas Ou margem de lucro
+        const taxaFixa = 4;
+        const taxa = 0.20;
+        const margemDesejada = 0.20;
+        const lucroDesejado = custoFormatado * margemDesejada;
 
-//Calculo de Preço Shopee
-        let Preço_Recomendado = (Custo_Formatado + Taxa_Fixa) / (1 - (Margem_Desejada + Taxa));
-        let Comissao_Shopee = (Preço_Recomendado*Taxa) + Taxa_Fixa;
-        let Lucro = Preço_Recomendado - (Comissao_Shopee + Custo_Formatado);
+//Logica da Shopee
+        const precoRecomendado =  (custoFormatado+lucroDesejado+taxaFixa) / (1-taxa) ;
+        const comissaoShopee = (precoRecomendado*taxa) + taxaFixa;
+        const lucro = precoRecomendado - (comissaoShopee + custoFormatado);
 
-//Roas de Empate é Todo o Seu Lucro Reinvestido em Ads 
-        let Roas_Empate = Preço_Recomendado/Lucro;
-        //console.log('Preço de Venda Recomendado: R$'+Preço_Recomendado.toFixed(2));
-        Preço_Marketplace = Preço_Recomendado.toFixed(2);
-        //console.log('Total Da Comissão Shopee: R$'+Comissao_Shopee.toFixed(2));
-        Comissao_Marketplace = Comissao_Shopee.toFixed(2);
-        //console.log('Lucro Bruto: R$'+(Preço_Recomendado-Comissao_Shopee).toFixed(2));
-        Lucro_Bruto = (Preço_Recomendado-Comissao_Shopee).toFixed(2);
-        //console.log('Lucro Liquido de 20% Sobre a Venda Antes Do Ads: R$'+Lucro.toFixed(2));
-        Lucro_Liquido = Lucro.toFixed(2)
-        //console.log('Roas de Empate:'+Roas_Empate.toFixed(2));
-        Roas = Roas_Empate.toFixed(2);
-        Margem = Margem_Desejada * 100
+//Todo o Seu lucro Reinvestido em Ads 
+        let roasEmpate = precoRecomendado/lucro;
+        precoMarketplace = precoRecomendado.toFixed(2);
+        comissaoMarketplace = comissaoShopee.toFixed(2);
+        receitaAposTaxas  = (precoRecomendado-comissaoShopee).toFixed(2);
+        lucroLiquido = lucro.toFixed(2)
+        roas = roasEmpate.toFixed(2);
+        margem = margemDesejada * 100;
+        const resultado = {
+            preco: precoMarketplace,
+            comissao: comissaoMarketplace,
+            receita: receitaAposTaxas,
+            lucro: lucroLiquido,
+            roas,
+            margem
+        };
+        return resultado;
     }
 //Mercado Livre 
-    else{
+    else if (marketplace === "Mercado Livre"){
 //Anucio Premium Apenas
-        let Taxa = 0.19
-//Taxa ficticia 
-        let Taxa_Fixa = 0
-        if(Custo_Formatado <= 12.50){Taxa_Fixa = Custo_Formatado/2 } 
-        else if (Custo_Formatado <= 29){Taxa_Fixa = 6.25;}
-        else if (Custo_Formatado <= 50){Taxa_Fixa = 6.50;}
-        else if (Custo_Formatado <= 79){Taxa_Fixa = 6.75;}
-        else{Taxa_Fixa = 0}
-        let Margem_Desejada = 0.30
+        const taxa = 0.19
+//taxa ficticia 
+        let taxaFixa = 0
+        if(custoFormatado <= 12.50){taxaFixa = custoFormatado/2 } 
+        else if (custoFormatado <= 29){taxaFixa = 6.25;}
+        else if (custoFormatado <= 50){taxaFixa = 6.50;}
+        else if (custoFormatado <= 79){taxaFixa = 6.75;}
+        else{taxaFixa = 0}
+//Margem diferente da Shopee
+        const margemDesejada = 0.30;
+        const lucroDesejado = custoFormatado * margemDesejada;
 
-//Mesma Logica da Shopee
-        let Preço_Recomendado = (Custo_Formatado + Taxa_Fixa) / (1 - (Margem_Desejada + Taxa));
-        let Comissao_Ml = (Preço_Recomendado*Taxa) + Taxa_Fixa;
-        let Lucro = Preço_Recomendado - (Comissao_Ml + Custo_Formatado);
-        //console.log('Preço de Venda Recomendado: R$'+Preço_Recomendado.toFixed(2));
-        Preço_Marketplace = Preço_Recomendado.toFixed(2)
-        //console.log('Total Da Comissão Meli: R$'+Comissao_Ml.toFixed(2));
-        Comissao_Marketplace = Comissao_Ml.toFixed(2)
-        //console.log('Lucro Bruto: R$'+(Preço_Recomendado-Comissao_Ml).toFixed(2));
-        Lucro_Bruto = (Preço_Recomendado-Comissao_Ml).toFixed(2)
-        //console.log('Lucro de 30% sobre a venda: R$'+Lucro.toFixed(2));
-        Lucro_Liquido = Lucro.toFixed(2)
-        Margem = Margem_Desejada * 100
+//Mesma Logica usada na Shopee
+        const precoRecomendado =  (custoFormatado+lucroDesejado+taxaFixa) / (1-taxa) ;
+        const Comissao_Ml = (precoRecomendado*taxa) + taxaFixa;
+        const lucro = precoRecomendado - (Comissao_Ml + custoFormatado);
+        precoMarketplace = precoRecomendado.toFixed(2)
+        comissaoMarketplace = Comissao_Ml.toFixed(2)
+        receitaAposTaxas = (precoRecomendado-Comissao_Ml).toFixed(2)
+        lucroLiquido = lucro.toFixed(2)
+        margem = margemDesejada * 100
+        const resultado = {
+            preco: precoMarketplace,
+            comissao: comissaoMarketplace,
+            receita: receitaAposTaxas,
+            lucro: lucroLiquido,
+            roas: "N/A",
+            margem
+            
+        };
+        return resultado;
+}else{
+        //Marketplace Invalido
+        alert("Marketplace Invalido")
+        return ;
 }
-//Leva os Resultados Para o Html
-        document.getElementById("Preço").textContent = 'Preço de Venda Recomendado: R$ '+Preço_Marketplace
-        document.getElementById("Comissao").textContent = 'Total Da Comissão: R$ '+Comissao_Marketplace
-        document.getElementById("LcBruto").textContent = 'Lucro Bruto: R$ '+Lucro_Bruto
-        document.getElementById("LcLiquido").textContent = 'Lucro de '+ Margem +'% Sobre a venda: R$ '+ Lucro_Liquido
-        document.getElementById("Roas").textContent = 'Roas de Empate: '+ Roas
 };
+function exibirResultado(resultado){
+//Leva os Resultados Para o Html
+        document.getElementById("Preço").textContent = 'Preço de Venda Recomendado: R$ '+resultado.preco
+        document.getElementById("Comissao").textContent = 'Total Da Comissão: R$ '+resultado.comissao
+        document.getElementById("LcBruto").textContent = 'Receita Apos Taxas: R$ '+resultado.receita
+        document.getElementById("LcLiquido").textContent = 'lucro de '+ resultado.margem +'% Sobre o Produto: R$ '+ resultado.lucro
+        document.getElementById("Roas").textContent = 'roas de Empate: '+ resultado.roas
+}
+
