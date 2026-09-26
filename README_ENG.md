@@ -1,8 +1,8 @@
 # 📊 Marketplace Calculator
 
-Calculator for product pricing on marketplaces.
+A calculator for product pricing on online marketplaces.
 
-The Marketplace Calculator was developed to make it easier to calculate selling prices, fees, commissions, and profit when selling products on Shopee and Mercado Livre.
+The calculator was developed to simplify the calculation of recommended selling prices, fees, commissions, revenue after fees, profit, and ROAS when selling products on Shopee and Mercado Livre.
 
 > 🚧 Project developed for study and portfolio purposes.
 
@@ -12,13 +12,14 @@ The Marketplace Calculator was developed to make it easier to calculate selling 
 
 - 💰 Recommended selling price calculation
 - 📦 Marketplace commission calculation
-- 📈 Gross profit calculation
-- 💵 Net profit calculation
+- 📈 Revenue after fees calculation
+- 💵 Profit calculation
 - 📊 Break-even ROAS calculation for Shopee
 - 🛒 Shopee pricing calculation
 - 🛍️ Mercado Livre pricing calculation
-- 🖥️ Simple interface using HTML and CSS
-- ⚡ Calculations performed with JavaScript
+- ⚡ Input cost validation
+- 🖥️ Interface developed with HTML and CSS
+- ⚙️ Calculations and business rules implemented in JavaScript
 
 ---
 
@@ -28,27 +29,35 @@ The Marketplace Calculator was developed to make it easier to calculate selling 
 
 The calculation considers:
 
-- Fixed fee
-- Commission
-- Desired profit margin
 - Product cost
+- Fixed fee
+- Percentage commission
+- Desired profit margin
 - Break-even ROAS
 
-The break-even ROAS represents the point at which all available profit would be spent on advertising.
+The break-even ROAS represents the point at which the available profit would be used for advertising.
 
 ---
 
 ### Mercado Livre
 
-In the first version, the calculation uses parameters defined directly in the code for:
+The calculation considers:
 
-- Percentage fee
-- Fixed fee
+- Product cost
+- Percentage commission
+- Fixed fee according to the product cost range
 - Desired profit margin
 
-Integration with the Mercado Livre API is planned for a future version.
+The parameters currently used are defined directly in the code.
+
+A possible future improvement is to use updated data through the Mercado Livre API.
 
 ---
+⚠️ Disclaimer
+
+The fees used in this project are fictional and were defined exclusively for study and programming practice purposes.
+
+The calculated values should not be used as a reference for real-world business decisions.
 
 ## 🛠️ Technologies
 
@@ -67,5 +76,3 @@ MarketCalc/
 ├── style.css
 ├── script.js
 └── README.md
-
-*****Translation by ia******

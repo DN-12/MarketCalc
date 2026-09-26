@@ -2,23 +2,25 @@
 
 Calculadora para precificação de produtos em marketplaces.
 
-A Calculadora foi desenvolvido para facilitar o cálculo de preço de venda, taxas, comissão e lucro ao vender produtos na Shopee e no Mercado Livre.
+A Calculadora foi desenvolvida para facilitar o cálculo de preço de venda, taxas, comissão, receita após taxas, lucro e ROAS ao vender produtos na Shopee e no Mercado Livre.
 
 > 🚧 Projeto desenvolvido para estudo e portfólio.
 
 ---
+
 
 ## 🚀 Funcionalidades
 
 - 💰 Cálculo de preço de venda recomendado
 - 📦 Cálculo de comissão do marketplace
 - 📈 Cálculo de receita após taxas
-- 💵 Cálculo de lucro líquido
+- 💵 Cálculo de lucro
 - 📊 Cálculo de ROAS de empate para Shopee
 - 🛒 Cálculo para Shopee
 - 🛍️ Cálculo para Mercado Livre
-- 🖥️ Interface simples utilizando HTML e CSS
-- ⚡ Cálculos realizados com JavaScript
+- ⚡ Validação do custo informado
+- 🖥️ Interface desenvolvida com HTML e CSS
+- ⚙️ Cálculos e regras de negócio implementados em JavaScript
 
 ---
 
@@ -28,25 +30,28 @@ A Calculadora foi desenvolvido para facilitar o cálculo de preço de venda, tax
 
 O cálculo considera:
 
-- Taxa fixa
-- Comissão
-- Margem de lucro desejada
 - Custo do produto
+- Taxa fixa
+- Comissão percentual
+- Margem de lucro desejada
 - ROAS de empate
 
-O ROAS de empate representa o ponto em que todo o lucro disponível seria utilizado em anúncios.
+O ROAS de empate representa o ponto em que o lucro disponível seria utilizado em anúncios.
 
 ---
 
 ### Mercado Livre
 
-Na primeira versão, o cálculo utiliza parâmetros definidos diretamente no código para:
+O cálculo considera:
 
-- Taxa percentual
-- Taxa fixa
+- Custo do produto
+- Comissão percentual
+- Taxa fixa conforme a faixa de custo
 - Margem de lucro desejada
 
-A integração com a API do Mercado Livre ficou planejada para uma versão futura.
+Os parâmetros utilizados atualmente estão definidos diretamente no código.
+
+Uma possível evolução do projeto é utilizar dados atualizados por meio da API do Mercado Livre.
 
 ---
 
@@ -57,6 +62,11 @@ A integração com a API do Mercado Livre ficou planejada para uma versão futur
 - JavaScript
 
 ---
+⚠️ Observação
+
+As taxas utilizadas neste projeto são fictícias e foram definidas exclusivamente para fins de estudo e prática de programação.
+
+Os valores calculados não devem ser utilizados como referência para decisões comerciais reais.
 
 ## 📂 Estrutura do projeto
 
@@ -67,12 +77,11 @@ MarketCalc/
 ├── style.css
 ├── script.js
 └── README.md
-```
 
-OBS:Deixei os console.log() Comentado Para Mais a Frente Atualizar a Calculadora. 
-## ⚠️ Observação
+📌 Status do projeto
 
-As taxas utilizadas neste projeto são fictícias e foram definidas
-exclusivamente para fins de estudo e prática de programação.
+Projeto funcional em desenvolvimento.
 
-Os valores não devem ser utilizados para decisões comerciais reais.
+A primeira revisão do código foi concluída, incluindo melhorias na organização das funções, validação de entrada e tratamento dos eventos dos botões.
+
+Novas melhorias de estrutura, testes, interface e regras de negócio estão planejadas para versões futuras.
